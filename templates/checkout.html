@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div>
+        <h1>Purely Handmade Crochet</h1>
+        <p>Supporting Artisans, One Creation at a Time</p>
+      </div>
+      <div>
+        <a href="{{ url_for('matcart') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px; margin-right: 10px;">Back to Cart</a>
+        <a href="{{ url_for('landingpage') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    <h2>🛒 Order Summary</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div style="padding: 10px; margin-bottom: 20px; border-radius: 5px; 
+              {% if category == 'success' %}background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+              {% elif category == 'danger' %}background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;
+              {% elif category == 'warning' %}background: #fff3cd; color: #856404; border: 1px solid #ffeaa7;
+              {% else %}background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb;{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if items %}
+    <table>
+      <tr>
+        <th>Item Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+      </tr>
+      {% for item in items %}
+      <tr>
+        <td>{{ item['product_name'] }}</td>
+        <td>₱{{ '%.2f'|format(item['price']) }}</td>
+        <td>{{ item['quantity'] }}</td>
+        <td>₱{{ '%.2f'|format(item['price'] * item['quantity']) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="total">
+      <strong>Total:</strong> ₱{{ '%.2f'|format(total) }}
+    </div>
+
+    <h3>Shipping & Payment Information</h3>
+    <form action="{{ url_for('checkout') }}" method="POST">
+      <label for="fullname">Full Name:</label>
+      <input type="text" name="fullname" id="fullname" value="{{ user.get('user_name', '') }}" required>
+
+      <label for="contact">Contact Number:</label>
+      <input type="text" name="contact" id="contact" value="{{ user.get('user_phone', '') }}" required>
+
+      <label for="address">Shipping Address:</label>
+      <textarea name="address" id="address" required>{{ user.get('user_address', '') }}</textarea>
+
+      <label for="payment">Payment Method:</label>
+      <select name="payment" id="payment" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="GCash">GCash</option>
+        <option value="PayPal">PayPal</option>
+        <option value="Cash On Delivery">Cash On Delivery</option>
+      </select>
+
+      <div class="buttons">
+        <button type="submit">Confirm Order</button>
+      </div>
+    </form>
+    {% else %}
+      <p style="text-align:center;">Your cart is empty.</p>
+    {% endif %}
+  </div>
+
+
+  <div class="footer">
+    <p>© 2025 by: Angel Sabellano | Purely Handmade Crochet</p>
+  </div>
+
+</body>
+</html>

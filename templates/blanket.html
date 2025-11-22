@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Handmade Crochet Blankets</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='blanket.css') }}">
+</head>
+<body>
+  <div class="header">
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div>HANDMADE CROCHET BLANKETS</div>
+      <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('landingpage') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Home</a>
+        {% if session.get('user_id') %}
+        <a href="{{ url_for('matcart') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Cart</a>
+        <a href="{{ url_for('account') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Account</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Crochet Blanket Collection</h2>
+
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+      {% for p in products %}
+      <div class="item">
+        <input type="checkbox" id="item{{p.id}}" name="item_{{p.id}}_selected" value="1" />
+        <label for="item{{p.id}}">
+          <img src="{{ p.image }}" alt="{{ p.name }}">
+          {{ p.name }}
+        </label>
+        <div>Price: ₱{{ '%.2f'|format(p.price) }}</div>
+        <div>Quantity: <input type="number" name="item_{{p.id}}_qty" value="1" min="1" /></div>
+      </div>
+      {% endfor %}
+      <button type="submit" class="add-button">Add to Cart</button>
+    </form>
+  </div>
+
+  <div class="bottom-header">
+    <p>© 2025 by: Angel Sabellano | Purely Handmade Crochet</p>
+  </div>
+</body>
+</html>

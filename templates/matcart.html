@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='matcart.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="header-content">
+        <h1>Purely Handmade Crochet</h1>
+        <p>Supporting Artisans, One Creation at a Time</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('landingpage') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Home</a>
+        <a href="{{ url_for('account') }}" style="color: white; text-decoration: none; padding: 5px 10px; background: rgba(255,255,255,0.2); border-radius: 3px;">Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Content -->
+  <div class="container">
+    <h2>🧺 Your Shopping Cart</h2>
+
+    {% if items %}
+    <form action="{{ url_for('update_matcart') }}" method="POST">
+      <table>
+        <tr>
+          <th>Item Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+          <td>{{ item['product_name'] }}</td>
+          <td>₱{{ '%.2f'|format(item['price']) }}</td>
+          <td><input type="number" name="qty_{{ item['id'] }}" value="{{ item['quantity'] }}" min="1"></td>
+          <td>₱{{ '%.2f'|format(item['price'] * item['quantity']) }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <div class="total">
+        <strong>Total:</strong> ₱{{ '%.2f'|format(total) }}
+      </div>
+
+      <div class="buttons">
+        <button type="submit">Update Cart</button>
+        <a href="{{ url_for('checkout') }}" style="display: inline-block; padding: 10px 20px; background: #4CAF50; color: white; text-decoration: none; border-radius: 5px; margin-left: 10px;">Proceed to Checkout</a>
+      </div>
+    </form>
+
+    {% else %}
+      <p style="text-align:center;">Your cart is empty.</p>
+    {% endif %}
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>© 2025 by: Angel Sabellano | Purely Handmade Crochet</p>
+  </div>
+
+</body>
+</html>
